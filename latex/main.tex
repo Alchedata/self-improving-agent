@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage{whitepaper}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    \vspace*{0.6cm}
+    {\Huge\bfseries\color{wpblue} \paperTitle \par}
+    \vspace{0.35cm}
+    {\Large\itshape\color{wpteal} \paperSubtitle \par}
+    \vspace{0.8cm}
+    {\large White Paper \par}
+    \vspace{0.25cm}
+    {\normalsize Date: 25 April 2026 \par}
+    {\normalsize Version: 1.0 Draft for Distribution \par}
+    \vspace{0.5cm}
+    {\normalsize Prepared by: \emph{Author / Organization Name} \par}
+    \vspace{0.8cm}
+    \includegraphics[width=0.92\textwidth]{figures/cover.png}
+    \vfill
+    \begin{minipage}{0.92\textwidth}
+      \small
+      \textbf{Suggested citation:} Author / Organization. (2026). \emph{Reliable Self-Improvement for AI Agents: From Reflection Loops to Eval-Gated Production Systems}.\\[0.4em]
+      This white paper synthesizes foundational and recent literature on self-improving agent systems, including new developments in lifecycle-based self-improvement, memory distillation, multi-agent optimization, and embodied runtime governance.
+    \end{minipage}
+  \end{center}
+\end{titlepage}
+\clearpage
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+
+\section*{Abstract}
+AI agents are moving from static task executors toward adaptive systems that can improve over time. Yet reliable self-improvement does not arise from unconstrained autonomy. It emerges from a systems architecture that couples execution, memory, evaluation, optimization, and controlled deployment. This white paper argues that self-improving agents should be understood as closed-loop systems that transform execution traces and outcomes into better future behavior while remaining observable, auditable, and governable. Drawing on foundational work in iterative self-feedback and reflective memory, as well as recent 2026 research on lifecycle-based self-improvement, memory distillation, scalable prompt learning, multi-agent optimization, and embodied agent governance, this paper proposes a reference architecture for reliable self-improving agents in both digital and physical settings. The central conclusion is that the next competitive advantage in agent systems will come not from raw autonomy alone, but from compounding adaptation under evaluation and control.
+
+\begin{keyclaimsbox}
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Self-improving agents are systems, not just models.} Their capabilities emerge from the interaction of runtime execution, memory, optimization, evaluation, and governance.
+  \item \textbf{Reflection alone is not enough.} The strongest architectures use a closed-loop lifecycle spanning data acquisition, data selection, refinement, and evaluation.
+  \item \textbf{The highest-value memory is distilled guidance, not raw history.} Recent work shows gains from extracting heuristics, recovery patterns, and optimization tips from experience.
+  \item \textbf{Evaluation is the control layer for self-improvement.} Without explicit evals, self-improving systems become self-modifying systems with limited reliability.
+  \item \textbf{For Physical AI, self-improvement must be grounded in executability, world models, and runtime governance.} Visual plausibility or simulated reward is not sufficient.
+\end{enumerate}
+\end{keyclaimsbox}
+
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+\section{Executive Summary}
+Most production AI agents today remain fundamentally static. They may plan, use tools, and execute multi-step tasks, but they usually do so with fixed prompts, fixed workflows, and limited capacity to learn systematically from prior failures. This creates a structural mismatch with real operating environments, where interfaces change, user intent evolves, tools degrade, and failure modes accumulate over time.
+
+Reliable self-improvement addresses this mismatch by treating adaptation as a first-class systems capability. In this view, an agent is only one part of a broader loop that captures traces, evaluates outcomes, distills learnings, proposes changes, and promotes only those changes that pass quality, safety, cost, and reliability thresholds. The most important shift is conceptual: self-improvement should be framed not as unconstrained self-modification, but as eval-gated, evidence-based system evolution.
+
+The newest literature strengthens this architecture. Recent work suggests the field is moving beyond single-run reflection toward lifecycle-based systems, distilled memory, scalable prompt learning, multi-agent self-optimization, and embodied runtime governance. As agents expand into robotics and other physical settings, this discipline becomes even more important. In those domains, self-improvement must be constrained by world models, executability, and external control boundaries.
+
+\section{Introduction}
+The first generation of agent systems demonstrated that large models can do more than answer questions. They can plan, search, use tools, navigate software, and complete long-horizon tasks. Yet production brittleness remains common. Agents often perform well in narrow demos and controlled workflows but degrade when confronted with evolving environments, ambiguous tasks, noisy tools, or shifting interfaces. The issue is not only model quality. It is the lack of a robust mechanism for turning operational failures into validated future improvements.
+
+As organizations push agents into revenue-bearing and safety-relevant workflows, reactive maintenance no longer scales. Teams frequently rely on manual debugging, prompt edits, and case-by-case patching without a dependable way to detect regressions or verify that a proposed improvement actually improves the system. This operational model is fragile, especially for multi-tool or multi-agent systems where behavior emerges from interactions across prompts, tools, handoffs, and memory.
+
+For this reason, the next stage of agent development requires a new architectural principle: the agent runtime must be embedded in a governed improvement loop. Reliable self-improvement is therefore best understood not as a single algorithm, but as a design discipline that joins runtime execution, learning, evaluation, and deployment control into one coherent system.
+
+\section{Defining Reliable Self-Improvement}
+Self-improvement in AI agents can occur at multiple levels. At the first level, \textbf{test-time improvement} helps an agent revise its answer or strategy within a single run. At the second level, \textbf{system-level improvement} changes prompts, routing logic, memory usage, tool policies, or orchestration workflows using evidence from many runs. At the third level, \textbf{model-level improvement} generates or selects data that later improves underlying model weights or task policies. These levels should be distinguished because they differ in scope, cost, and risk.
+
+Foundational work established that meaningful gains can occur without retraining. Self-Refine showed that a model can critique and iteratively improve its own outputs. Reflexion showed that verbal reinforcement and episodic memory can improve future decisions without direct parameter updates. More recent work extends these principles across full system architectures, including self-improving coding agents and web agents improved through self-generated data.
+
+A practical definition follows: \emph{a reliable self-improving agent is an agentic system that converts execution outcomes into validated future improvements across outputs, policies, memory, workflows, or models while remaining bounded by explicit evaluation and governance constraints.}
+
+\section{Recent Literature and What It Changes}
+The newest literature suggests three important shifts in the field. First, reflection is no longer the whole story. Recent synthesis work frames self-improvement as a closed-loop lifecycle involving data acquisition, data selection, model optimization, inference refinement, and autonomous evaluation. This pushes the conversation beyond recursive prompting toward a fuller systems view.
+
+Second, memory is increasingly treated as distilled and retrievable guidance. Experiential Reflective Learning extracts heuristics from prior trajectories and retrieves them selectively for future tasks. Trajectory-Informed Memory Generation turns traces into strategy tips, recovery tips, and optimization guidance with provenance. Similar ideas now appear in embodied systems. The strongest memory is not the longest history, but the most transferable abstraction.
+
+Third, the unit of optimization is expanding. Combee scales prompt learning across large trace sets and parallel agents. TPGO models a multi-agent system as an optimizable graph of agents, tools, and workflows. Group-Evolving Agents shows that agent populations can improve by sharing exploratory diversity. These developments imply that future self-improving systems may look more like governed portfolios of variants than a single self-editing runtime.
+
+\begin{table}[H]
+\centering
+\caption{Selected recent papers and their main implications}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.34\textwidth} X}
+\toprule
+\textbf{Paper} & \textbf{Contribution} \\
+\midrule
+Self-Improvement of Large Language Models & Defines a closed-loop lifecycle for self-improvement \\
+Experiential Reflective Learning & Shows heuristic extraction and selective retrieval \\
+Trajectory-Informed Memory Generation & Converts traces into reusable strategy and recovery guidance \\
+Combee & Scales prompt learning across many traces \\
+TPGO & Optimizes full multi-agent graphs \\
+Group-Evolving Agents & Uses shared experience for open-ended evolution \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Reference Architecture}
+A publishable reference architecture for reliable self-improvement is best described as a three-plane system: a runtime plane, a learning plane, and an optimization-and-governance plane. This structure keeps real-time task execution simple while moving complexity into controlled offline or asynchronous loops.
+
+The runtime plane performs live task work: planning, retrieval, tool use, execution, and response generation. The learning plane ingests traces and outcomes, diagnoses failures, and distills reusable guidance from experience. The optimization-and-governance plane proposes updates to prompts, routing, tools, workflows, memory schemas, or code, then validates those updates through replay, benchmarking, and controlled deployment.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/architecture.png}
+  \caption{Three-plane reference architecture for reliable self-improving agents.}
+\end{figure}
+
+\section{Memory Distillation and Transferable Heuristics}
+One of the clearest recent findings is that self-improving agents should not merely accumulate logs. They should convert experience into portable guidance. A long trajectory may help debugging, but it is rarely the best unit of memory for future action. Distilled heuristics, recovery rules, and optimization hints are more reusable across tasks and more practical to retrieve at inference time.
+
+ERL shows that agents can improve by extracting heuristics from prior trajectories and retrieving them based on task similarity. Trajectory-Informed Memory Generation shows that traces can be turned into typed guidance with provenance, including successful strategies, failure recoveries, and optimization lessons. In embodied settings, ELITE applies a similar principle by building an evolving strategy pool and retrieving relevant knowledge for similar tasks.
+
+This implies a concrete architectural recommendation: memory in self-improving agents should be typed, curated, and provenance-aware. The system should know what kind of lesson it stored, when it applies, and which evidence supports it. Selective retrieval becomes essential because indiscriminately injecting prior experiences can reduce performance, while relevant retrieval improves reliability.
+
+\section{Optimizer Control Planes and System Evolution}
+Self-improvement is no longer limited to tuning one prompt. Recent work suggests that modern agent stacks should be optimized at the level of system components: agents, tools, workflows, handoffs, and policies. This is why reliable self-improvement needs a control plane, not just a retry loop.
+
+Combee addresses a practical bottleneck by scaling prompt learning across many traces and many agents in parallel without quality collapse. TPGO goes further by modeling the system as a textual parameter graph and using execution-derived feedback to optimize its structure. Group-Evolving Agents adds a population-based perspective, showing that shared exploration can improve long-term progress in open-ended optimization. Together, these approaches suggest that future self-improving agents will be managed as versioned optimization programs, not one-off prompt edits.
+
+The operational consequence is straightforward: prompts, tools, workflow graphs, and policies should all be treated as versioned assets subject to evaluation gates. This is how self-improvement becomes auditable and production-safe rather than anecdotal.
+
+\section{Evaluation as the Control Layer}
+Evaluation is the mechanism that distinguishes reliable self-improvement from unsafe drift. Without evaluations, an agent may change, but there is no dependable basis for claiming that it improved. That is why evaluations should be treated as the control layer of the self-improving stack.
+
+Practical guidance from Anthropic and OpenAI is consistent: start with small real-world task sets, write unambiguous tasks, isolate environments across runs, combine deterministic and model-based graders, inspect transcripts, and maintain the evaluation suite as a living artifact. These practices are not just operational hygiene. In self-improving systems, they prevent false progress caused by harness bugs, ambiguous tests, shared-state flakiness, or evaluator saturation.
+
+The latest research supports this architecture directly. The 2026 lifecycle view places autonomous evaluation across all stages of self-improvement. Population-based systems use staged promotion logic. Embodied agent governance externalizes control and monitoring into a dedicated layer. Across these traditions, the common principle is that no candidate improvement should be promoted without sufficient evidence, stable evaluation conditions, and rollback capability.
+
+\section{Self-Improving Agents for Physical AI}
+Physical AI changes the meaning of self-improvement. In digital environments, failed actions usually cost time, money, or user trust. In physical environments, failed actions can additionally create unsafe motion, broken contact dynamics, damaged hardware, or costly resets. For this reason, self-improvement in embodied systems must be defined not only in terms of higher task success, but in terms of safer, more physically grounded adaptation.
+
+Recent work points to four design requirements. First, as shown by RISE, embodied agents should improve as much as possible in imagined space through world models and value-guided rollouts before acting in the real world. Second, systems like ELITE and EEAgent suggest that embodied agents benefit from storing reusable strategies rather than raw episodes, especially when those strategies are retrieved according to task intent and environmental similarity. Third, governance should be externalized. Recent runtime-governance work argues that policy checking, execution monitoring, rollback, and human override should sit outside the agent loop. Fourth, evaluation must focus on executability, not just realism. RoboWM-Bench shows that visually plausible predictions may still fail as embodied action sequences.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/physical_ai.png}
+  \caption{Embodied self-improving agent stack with runtime governance and world-model-based improvement.}
+\end{figure}
+
+The broader lesson is that self-improving Physical AI is not just digital self-improvement applied to robots. It is a stricter architecture that requires world models, physically grounded memory, runtime policy enforcement, and embodiment-aware validation. The most credible systems will improve quickly in imagination, carefully in deployment, and transparently under control.
+
+\section{Deployment Roadmap}
+A practical rollout of self-improving agents should proceed in stages. Most organizations should begin with bounded forms of improvement, such as critique-and-retry or memory-guided recovery, before enabling higher-impact changes to workflows, code, or model policies.
+
+A four-stage path is often sufficient. First, deploy single-run refinement for difficult tasks. Second, add episodic and distilled memory for transferable improvements. Third, enable offline configuration evolution for prompts, routing, and tool policies under replay-based evaluation. Fourth, introduce workflow or system evolution, and only later consider model-level adaptation where the evaluation system is mature enough to support it. For Physical AI, each stage should include stronger simulation, staged embodiment testing, and external runtime oversight.
+
+\section{Strategic Implications}
+The long-term value of self-improving agents lies in the economics of compounding adaptation. Systems that can convert operational experience into better prompts, better workflows, better memory, better policies, and eventually better models will outperform static systems in fast-changing environments. The advantage is cumulative rather than one-time.
+
+However, the strategic moat will not come from adaptation alone. It will come from reliable adaptation: the ability to explain what changed, why it changed, what evidence supported the change, and how the change can be reversed if it underperforms. This is where evaluation, governance, and versioning become as important as agent intelligence itself.
+
+\section{Conclusion}
+Reliable self-improvement is best understood as a systems discipline rather than a single model capability. Foundational work established that agents can improve through self-feedback, reflection, and memory. Recent work broadens that insight into a fuller closed-loop architecture involving lifecycle management, distilled memory, scalable optimization, population-based evolution, and embodied runtime governance.
+
+The central implication is clear: the future of AI agents is neither static intelligence nor unconstrained self-modification. It is reliable adaptation---the ability to improve through feedback, memory, evaluation, and controlled change. Teams that master this discipline will build systems that are not only more capable, but more durable, more governable, and more strategically valuable.
+
+\newpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small
+\bibitem{selfrefine} Madaan, A., et al. (2023). \emph{Self-Refine: Iterative Refinement with Self-Feedback}. arXiv. \url{https://arxiv.org/abs/2303.17651}.
+\bibitem{reflexion} Shinn, N., et al. (2023). \emph{Reflexion: Language Agents with Verbal Reinforcement Learning}. arXiv. \url{https://arxiv.org/abs/2303.11366}.
+\bibitem{survey} Wang, L., et al. (2023/2025). \emph{A Survey on Large Language Model based Autonomous Agents}. arXiv. \url{https://arxiv.org/abs/2308.11432}.
+\bibitem{anthropic-agents} Anthropic. \emph{Building Effective AI Agents}. \url{https://www.anthropic.com/research/building-effective-agents}.
+\bibitem{anthropic-evals} Anthropic. \emph{Demystifying Evals for AI Agents}. \url{https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents}.
+\bibitem{openai-evals} OpenAI Developers. \emph{Evaluate Agent Workflows}. \url{https://developers.openai.com/api/docs/guides/agent-evals}.
+\bibitem{lifecycle} Yang, H., et al. (2026). \emph{Self-Improvement of Large Language Models: A Technical Overview and Future Outlook}. arXiv. \url{https://arxiv.org/abs/2603.25681}.
+\bibitem{erl} Xing, V., et al. (2026). \emph{Experiential Reflective Learning for Self-Improving LLM Agents}. arXiv. \url{https://arxiv.org/abs/2603.24639}.
+\bibitem{tim} Jayaram, K. R., et al. (2026). \emph{Trajectory-Informed Memory Generation for Self-Improving Agentic Systems}. arXiv. \url{https://arxiv.org/abs/2603.10600}.
+\bibitem{combee} Li, H., et al. (2026). \emph{Scaling Prompt Learning for Self-Improving Language Model Agents}. arXiv. \url{https://arxiv.org/abs/2604.04247}.
+\bibitem{tpgo} He, S., et al. (2026). \emph{Learning to Evolve: A Self-Improving Framework for Multi-Agent Systems via Textual Parameter Graph Optimization}. arXiv. \url{https://arxiv.org/abs/2604.20714}.
+\bibitem{gea} Weng, Z., et al. (2026). \emph{Group-Evolving Agents: Open-Ended Self-Improvement via Experience Sharing}. arXiv. \url{https://arxiv.org/abs/2602.04837}.
+\bibitem{coding} Robeyns, M., et al. (2025). \emph{A Self-Improving Coding Agent}. arXiv. \url{https://arxiv.org/abs/2504.15228}.
+\bibitem{webarena} Patel, A., et al. (2024). \emph{Large Language Models Can Self-Improve at Web Agent Tasks}. arXiv. \url{https://arxiv.org/abs/2405.20309}.
+\bibitem{rise} Yang, J., et al. (2026). \emph{RISE: Self-Improving Robot Policy with Compositional World Model}. arXiv. \url{https://arxiv.org/abs/2602.11075}.
+\bibitem{embodied} Feng, T., et al. (2026). \emph{Self-evolving Embodied AI}. arXiv. \url{https://arxiv.org/abs/2602.04411}.
+\bibitem{elite} Wei, B., et al. (2026). \emph{ELITE: Experiential Learning and Intent-Aware Transfer for Self-Improvement in Embodied Agents}. arXiv. \url{https://arxiv.org/abs/2603.24018}.
+\bibitem{eeagent} Zhang, X., et al. (2026). \emph{Evolvable Embodied Agent for Robotic Manipulation via Long Short-Term Reflective Optimization}. arXiv. \url{https://arxiv.org/abs/2604.13533}.
+\bibitem{governance} Qin, X., et al. (2026). \emph{Harnessing Embodied Agents: Runtime Governance for Policy-Conditioned Action}. arXiv. \url{https://arxiv.org/abs/2604.07833}.
+\bibitem{roboticsreview} Psiris, A., et al. (2026). \emph{Foundation Models in Robotics: A Comprehensive Review of Methods, Models, Datasets, Challenges and Future Research Directions}. arXiv. \url{https://arxiv.org/abs/2604.15395}.
+\bibitem{robowm} Jiang, F., et al. (2026). \emph{RoboWM-Bench: A Benchmark for Evaluating World Models in Robotic Manipulation}. arXiv. \url{https://arxiv.org/abs/2604.19092}.
+\end{thebibliography}
+
+\end{document}

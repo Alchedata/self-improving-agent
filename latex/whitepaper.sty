@@ -1,0 +1,66 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{whitepaper}[2026/04/25 White paper style]
+
+\RequirePackage[margin=1in]{geometry}
+\RequirePackage{graphicx}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{longtable}
+\RequirePackage{tabularx}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{tcolorbox}
+\RequirePackage{hyperref}
+\RequirePackage{xcolor}
+\RequirePackage{setspace}
+\RequirePackage{parskip}
+\RequirePackage{caption}
+\RequirePackage{float}
+
+\definecolor{wpblue}{HTML}{123B64}
+\definecolor{wpteal}{HTML}{0E7490}
+\definecolor{wplight}{HTML}{EDF4F8}
+\definecolor{wpgray}{HTML}{5B6570}
+\definecolor{wpaccent}{HTML}{D97706}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=wpblue,
+  urlcolor=wpteal,
+  citecolor=wpblue,
+  pdftitle={Reliable Self-Improvement for AI Agents},
+  pdfauthor={Author / Organization},
+  pdfsubject={White Paper},
+  pdfcreator={LaTeX}
+}
+
+\titleformat{\section}{\Large\bfseries\color{wpblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{wpteal}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+
+\setlength{\headheight}{14.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{wpgray}{Reliable Self-Improvement for AI Agents}}
+\fancyhead[R]{\textcolor{wpgray}{White Paper}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\captionsetup{labelfont={bf,color=wpblue},textfont=small}
+
+\newtcolorbox{keyclaimsbox}{
+  colback=wplight,
+  colframe=wpblue,
+  boxrule=0.8pt,
+  arc=2pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  title=Key Claims,
+  fonttitle=\bfseries,
+  coltitle=wpblue
+}
+
+\newcommand{\paperTitle}{Reliable Self-Improvement for AI Agents}
+\newcommand{\paperSubtitle}{From Reflection Loops to Eval-Gated Production Systems}

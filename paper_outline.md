@@ -1,7 +1,3 @@
-Absolutely — I’ll keep **Option C** and fold in the most relevant **recent literature from roughly the last three months**. Below is a fully rewritten white paper draft with **no page limit**, including a new section on **Self-improving Agents for Physical AI**.
-
----
-
 # **Reliable Self-Improvement for AI Agents**  
 ## *From Reflection Loops to Eval-Gated Production Systems*
 

@@ -1,7 +1,3 @@
-Below is a **formal, publishable white paper draft** based on Option C, with a **title page, abstract, key claims box, structured sections, figure placements, and a formatted reference list** suitable for distribution.
-
----
-
 # **Reliable Self-Improvement for AI Agents**  
 ## *From Reflection Loops to Eval-Gated Production Systems*
 

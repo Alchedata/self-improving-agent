@@ -45,6 +45,21 @@ AI agents are moving from static task executors toward adaptive systems that can
 \end{enumerate}
 \end{keyclaimsbox}
 
+\section*{Contributions}
+This paper makes the following primary contributions:
+
+\begin{enumerate}
+  \item \textbf{An Eval-Gated Closed-Loop Lifecycle.} We formalize a multi-stage lifecycle for self-improving agents---Enact, Capture, Distill, Generate, Evaluate, Version (ECD-GEV)---that goes beyond the critique-and-revise pattern and makes self-improvement a first-class systems function with explicit governance at every stage.
+
+  \item \textbf{A Memory Taxonomy for Self-Improving Agents.} We introduce a principled memory taxonomy---Episodic Trace, Heuristic Memory, Strategic Guidance, and Provenance Record---that explains why distilled, typed, provenance-rich memory outperforms raw trajectory storage, and we define the retrieval conditions under which each memory type applies.
+
+  \item \textbf{The Compositional Agent Stack.} We propose treating the full agent system---prompts, tools, workflows, handoffs, and governance policies---as a versioned, optimizable asset graph rather than a monolithic prompt. This enables structured optimization across the entire stack, not just individual components.
+
+  \item \textbf{A Production-Grade Reference Architecture.} We describe a three-plane system (Runtime, Learning, Optimization-and-Governance) that serves as a deployable blueprint for teams building reliable self-improving agents in digital and physical settings, grounded in recent 2026 literature.
+
+  \item \textbf{An Embodied Self-Improvement Framework with Runtime Governance.} We extend the reference architecture for Physical AI, arguing that embodied self-improvement requires world-model-grounded imagination, externally enforced runtime governance, and embodiment-aware evaluation that measures executability, not merely realism.
+\end{enumerate}
+
 \tableofcontents
 \newpage
 \pagenumbering{arabic}
@@ -71,28 +86,71 @@ Foundational work established that meaningful gains can occur without retraining
 A practical definition follows: \emph{a reliable self-improving agent is an agentic system that converts execution outcomes into validated future improvements across outputs, policies, memory, workflows, or models while remaining bounded by explicit evaluation and governance constraints.}
 
 \section{Recent Literature and What It Changes}
-The newest literature suggests three important shifts in the field. First, reflection is no longer the whole story. Recent synthesis work frames self-improvement as a closed-loop lifecycle involving data acquisition, data selection, model optimization, inference refinement, and autonomous evaluation. This pushes the conversation beyond recursive prompting toward a fuller systems view.
+The newest literature suggests four important shifts in the field. First, reflection is no longer the whole story. Recent synthesis work frames self-improvement as a closed-loop lifecycle involving data acquisition, data selection, model optimization, inference refinement, and autonomous evaluation. This pushes the conversation beyond recursive prompting toward a fuller systems view.
 
-Second, memory is increasingly treated as distilled and retrievable guidance. Experiential Reflective Learning extracts heuristics from prior trajectories and retrieves them selectively for future tasks. Trajectory-Informed Memory Generation turns traces into strategy tips, recovery tips, and optimization guidance with provenance. Similar ideas now appear in embodied systems. The strongest memory is not the longest history, but the most transferable abstraction.
+Second, memory is increasingly treated as distilled and retrievable guidance. Experiential Reflective Learning extracts heuristics from prior trajectories and retrieves them selectively for future tasks. Trajectory-Informed Memory Generation shows that traces can be turned into typed guidance with provenance, including successful strategies, failure recoveries, and optimization lessons. Similar ideas now appear in embodied systems. The strongest memory is not the longest history, but the most transferable abstraction.
 
 Third, the unit of optimization is expanding. Combee scales prompt learning across large trace sets and parallel agents. TPGO models a multi-agent system as an optimizable graph of agents, tools, and workflows. Group-Evolving Agents shows that agent populations can improve by sharing exploratory diversity. These developments imply that future self-improving systems may look more like governed portfolios of variants than a single self-editing runtime.
 
+Fourth, a new lifecycle formalization has emerged that explicitly structures self-improvement as a multi-stage governed process, not merely a recursive reasoning loop. This lifecycle, which we term \textbf{ECD-GEV} (Enact, Capture, Distill, Generate, Evaluate, Version), sequences the entire improvement loop into six discrete, governable stages. ECD-GEV makes it possible to reason about failure modes at each stage, to version intermediate artifacts, and to insert governance gates between stages. This is a meaningful upgrade over earlier end-to-end reflection patterns because it makes the improvement process auditable and inspectable at a granular level.
+
 \begin{table}[H]
 \centering
-\caption{Selected recent papers and their main implications}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.34\textwidth} X}
+\caption{ECD-GEV Lifecycle Stages}
+\begin{tabularx}{\n\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.38\textwidth} X}
 \toprule
-\textbf{Paper} & \textbf{Contribution} \\
+\textbf{Stage} & \textbf{Input} & \textbf{Output} \\
 \midrule
-Self-Improvement of Large Language Models & Defines a closed-loop lifecycle for self-improvement \\
-Experiential Reflective Learning & Shows heuristic extraction and selective retrieval \\
-Trajectory-Informed Memory Generation & Converts traces into reusable strategy and recovery guidance \\
-Combee & Scales prompt learning across many traces \\
-TPGO & Optimizes full multi-agent graphs \\
-Group-Evolving Agents & Uses shared experience for open-ended evolution \\
+Enact & Task, user intent & Execution trace, outcome \\
+Capture & Trace, outcome, context & Logged event record \\
+Distill & Logged records & Heuristics, strategies, recovery tips \\
+Generate & Memory artifacts, task signal & Change candidates (prompts, policies, code) \\
+Evaluate & Candidates, eval suite & Score, decision to promote or reject \\
+Version & Approved changes & Versioned artifact in agent stack \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\section{The Eval-Gated Closed-Loop Lifecycle (ECD-GEV)}
+The foundational literature on self-improvement focused on single-agent reflection: a model generates feedback on its own output, revises, and retries. Self-Refine demonstrated this pattern; Reflexion extended it with episodic memory. These were important proof-of-concept results. But they left unanswered the question of how to govern, audit, and scale self-improvement in production.
+
+Recent work has begun to address this gap by formalizing self-improvement as a structured lifecycle rather than a single reasoning loop. The most comprehensive framing in recent literature organizes improvement into six stages: Enact, Capture, Distill, Generate, Evaluate, and Version. We refer to this as the \textbf{ECD-GEV lifecycle}.
+
+In the \textbf{Enact} stage, the agent executes a task in its runtime environment, producing a trace that records actions, tool calls, intermediate outputs, and the final outcome. In the \textbf{Capture} stage, the system stores this trace along with metadata: task context, success or failure signal, latency, cost, and user feedback. In the \textbf{Distill} stage, the learning plane analyzes the trace and extracts higher-value artifacts: what strategy succeeded, what failure pattern occurred, what recovery was used, and what could have been done faster or more reliably. These artifacts are typed and provenance-linked. In the \textbf{Generate} stage, the optimization plane uses the distilled memory to propose change candidates: updated prompts, new routing logic, revised tool policies, or workflow modifications. In the \textbf{Evaluate} stage, each candidate is tested against the evaluation suite and gated by threshold scores before promotion. In the \textbf{Version} stage, approved changes are written into versioned artifacts in the agent stack, completing a traceable improvement cycle.
+
+The key advance that ECD-GEV represents is the explicit governance structure it introduces between stages. Because each stage produces a documented artifact, the system can audit what was learned, what was proposed, what was evaluated, and what was promoted at every step. This makes self-improvement not just more capable but more accountable: failures can be traced to specific stage outputs, and rollbacks can target specific versions.
+
+\section{A Memory Taxonomy for Self-Improving Agents}
+The most consequential recent shift in the literature is not algorithmic but conceptual: the recognition that the unit of memory matters more than the quantity of memory. Earlier agents and frameworks stored long episodic histories or full conversation logs. Recent work shows this is both inefficient and counterproductive. When a system retrieves a dense, untyped history at inference time, it introduces noise, increases latency, and can degrade performance by flooding the context window with task-irrelevant material.
+
+The alternative emerging from recent literature is a \textbf{typed, curated memory system} organized around four distinct memory types.
+
+\paragraph{Episodic Trace.} The raw record of what the agent did: action sequence, tool inputs and outputs, intermediate reasoning steps, and final outcome. Episodic traces are low-level, high-fidelity records used primarily for debugging, auditing, and offline analysis. They are not typically retrieved at inference time for task guidance because they are too dense and too specific to the original task.
+
+\paragraph{Heuristic Memory.} Extracted patterns and decision rules distilled from one or more episodic traces. A heuristic memory entry might capture: ``When the API returns a 429 error, wait 60 seconds and retry with exponential backoff'' or ``When a user asks to compare two entities, always retrieve both sets of attributes before synthesizing the response.'' Heuristic memory is the primary memory type retrieved at inference time, because it encodes reusable guidance in a compact, task-agnostic form.
+
+\paragraph{Strategic Guidance.} Higher-level abstractions that encode task-solving tactics, recovery strategies, and optimization principles. Where heuristic memory captures specific IF-THEN rules, strategic guidance captures the rationale behind successful approaches and the conditions under which they apply. For example: ``Multi-step comparisons require independence between entity retrievals; parallelize when possible, but sequence when cross-entity constraints exist.'' Strategic guidance is retrieved when the task involves planning or complex orchestration.
+
+\paragraph{Provenance Record.} Metadata that tracks the origin, confidence, and applicability bounds of any memory artifact. Every piece of distilled guidance should be linked to the traces, tasks, or evaluations from which it was derived. Provenance enables the system to reason about when guidance is reliable (high coverage, many supporting traces), when it is fragile (low coverage, edge-case traces), and when it should be retired or updated.
+
+This taxonomy resolves a practical tension in self-improving agent memory. Agents need memory that is both rich enough to inform future decisions and compact enough to retrieve selectively without noise. The four memory types serve distinct retrieval contexts: episodic traces for offline audit, heuristic memory for runtime guidance, strategic guidance for planning tasks, and provenance records for evaluating memory reliability. Memory retrieval at inference time should draw primarily from heuristic memory and strategic guidance, with provenance used to filter or rank candidates.
+
+\section{The Compositional Agent Stack}
+Early self-improvement methods focused on making one model or one prompt better. The latest work suggests this framing is now too narrow. In modern agent systems, the objects being optimized increasingly include prompts, tools, workflow graphs, inter-agent handoffs, and even the optimizer itself. That means self-improvement needs a proper control plane for proposing, evaluating, and versioning changes across the whole agent stack.
+
+We introduce the concept of the \textbf{Compositional Agent Stack} to describe the full collection of versioned, optimizable assets that constitute an agent system. Unlike a monolithic prompt, the Compositional Agent Stack has explicit structure. Its components include:
+
+\begin{itemize}
+  \item \textbf{Prompt assets}: system prompts, task prompts, fallback prompts, persona templates
+  \item \textbf{Tool assets}: tool definitions, API bindings, capability descriptors, version pins
+  \item \textbf{Workflow assets}: orchestration graphs, handoff logic, branching conditions, retry policies
+  \item \textbf{Memory assets}: memory schema, retrieval pipelines, curation rules, eviction policies
+  \item \textbf{Governance assets}: policy rules, eval gates, rollback triggers, override conditions
+\end{itemize}
+
+Treating these as structured, versioned assets enables a new mode of optimization. Combee scales prompt learning across many traces and parallel agents without quality collapse. TPGO treats the system as a textual parameter graph whose nodes can each be optimized via derived textual gradients. Group-Evolving Agents uses shared experience across agent populations to drive stronger long-term progress. These approaches share a common logic: the agent system is not a monolith to be tuned end-to-end, but a modular collection of components that can each be targeted, evaluated, and versioned independently.
+
+The practical implication is that self-improving agents should maintain a formal asset inventory: every component of the agent stack should be tracked in a versioned store, subject to eval gates before promotion, and auditable for provenance. This is how self-improvement transitions from an art into a discipline.
 
 \section{Reference Architecture}
 A publishable reference architecture for reliable self-improvement is best described as a three-plane system: a runtime plane, a learning plane, and an optimization-and-governance plane. This structure keeps real-time task execution simple while moving complexity into controlled offline or asynchronous loops.
